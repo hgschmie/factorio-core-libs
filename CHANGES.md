@@ -1,6 +1,14 @@
 ## Version 5 (development)
 
-No changes yet.
+* Framework and stdlib updates from Train Tracker (`e83c13d`)
+
+Import the shared-library changes since release 4: console command replies for
+players and RCON, optional-player ghost lookup, nonempty translation batches,
+GUI event registration, and the current progress-bar background property.
+
+Correct `Core.help`'s metatable type check, return nil for invalid force/string
+lookups, keep word predicates boolean, and return strings from ordinal suffixes.
+Update framework, prototype, geometry, and utility type annotations.
 
 ## Version 4
 
