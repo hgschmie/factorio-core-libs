@@ -1,4 +1,4 @@
-## Version 5 (development)
+## Version 5
 
 * Framework and stdlib updates from Train Tracker (`e83c13d`)
 
@@ -9,6 +9,32 @@ GUI event registration, and the current progress-bar background property.
 Correct `Core.help`'s metatable type check, return nil for invalid force/string
 lookups, keep word predicates boolean, and return strings from ordinal suffixes.
 Update framework, prototype, geometry, and utility type annotations.
+
+* Reconcile the other local library copies
+
+Import Personal Notepad (`9531ec4`)'s `Area.min` fix: compare the first area,
+not the library table. Preserve its callable geometry types, operators, and
+in-place return types, along with event, logger, unique-array, version, and
+custom string-method annotations. Retain Train Tracker's geometry refinements;
+tile-center coordinates are numbers, not integers, and packed areas remain
+plain bounding boxes. Keep built-in string signatures and allow callbacks in
+the string-method `split` annotation.
+
+Keep the release-4 player, blueprint, GUI, settings, and tombstone fixes that
+Personal Notepad's older copy lacks. Keep generic table-helper signatures and
+the current `init_values` settings-provider contract. Describe settings values
+as string-keyed tables, with a separate per-player cache indexed by player ID
+or `default`.
+
+All ten other top-level consumers share the same console logger addition
+already imported from Train Tracker. Lamp LED Display's nested Factorio mod
+matches release 4. Neither group has additional library changes to import.
+
+Validation: Factorio 2.1.24 parsed 894 Lua files, loaded and initialized twelve
+consumers together, then passed shared-helper checks after save reload.
+Personal Notepad and Lamp LED Display's existing unit tests also passed.
+LTN-Space Exploration's consumer code was syntax-checked; its required Space
+Exploration dependency is outside this workspace and was not used for testing.
 
 ## Version 4
 
